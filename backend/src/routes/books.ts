@@ -1,18 +1,29 @@
-import { Router, Request, Response } from "express";
+import express from "express";
 import Book from "../models/Book";
+import { BookSchema } from "../validation/BookValidation";
 
-const router = Router();
+const router = express.Router();
 
-router.post("/", async (req: Request, res: Response) => {
+// Create Book
+router.post("/", async (req, res) => {
+  const validation = BookSchema.safeParse(req.body);
+
+  if (!validation.success) {
+    return res.status(400).json({
+      error: validation.error.issues[0].message
+    });
+  }
+
   try {
-    const book = await Book.create(req.body);
+    const book = await Book.create(validation.data);
     res.json(book);
   } catch (err: any) {
     res.status(400).json({ error: err.message });
   }
 });
 
-router.get("/", async (req: Request, res: Response) => {
+// Get all books
+router.get("/", async (req, res) => {
   const books = await Book.find().populate("author");
   res.json(books);
 });
