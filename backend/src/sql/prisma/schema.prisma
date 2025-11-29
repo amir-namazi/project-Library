@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Book {
+  id        Int      @id @default(autoincrement())
+  title     String
+  publisher String
+  image     String?
+  authorId  Int
+  author    Author   @relation(fields: [authorId], references: [id])
+}
+
+model Author {
+  id     Int     @id @default(autoincrement())
+  name   String
+  gender String
+  age    Int
+  books  Book[]
+}

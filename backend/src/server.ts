@@ -2,6 +2,7 @@ import express, { Request, Response } from "express";
 import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
+import mysqlBookRoutes from "./sql/routes/books.sql.routes";
 
 dotenv.config();
 
@@ -9,6 +10,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// ❗ این خط مشکل داشت — پرانتز و ; اضافه شد
+app.use("/sql/books", mysqlBookRoutes);
+
+// MongoDB
 mongoose
   .connect(process.env.MONGO_URI as string)
   .then(() => console.log("MongoDB Connected ✔️"))
